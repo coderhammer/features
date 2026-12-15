@@ -15,6 +15,12 @@ jobs:
     steps:
       - uses: actions/checkout@v6
 
+      # devcontainers/action runs `npm install -g @devcontainers/cli`: a Node in the tool cache (user-writable) is needed
+      # on Spunto CI, whose system Node has a root-owned global prefix.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
       - name: "Publish"
         uses: devcontainers/action@v1
         with:
